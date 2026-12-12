@@ -98,6 +98,39 @@ All controls are buttons in the right panel; keys are shortcuts.
 - Seeds (white pixels) fall from leaves; light seeds fly far, heavy ones carry more energy.
 - Leaf color shows health: green → yellow (lack of resources) → brown (dead, disappears after 30 steps).
 
+## Screenshots
+
+Legend: sky on top, soil below (brown loam, yellow sand, reddish clay, grey rock).
+Dark brown = wood, green / blue-green = broad leaves / needles, **black = roots**,
+**white pixels = falling seeds**, yellow → brown leaves = starving → dead plant.
+All scenes start from 6 primitive plants (seed 2); regenerate with
+`python tools/make_screenshots.py`.
+
+### 1. Start (step 40, mixed soil)
+![Start](docs/screenshots/01_start.png)
+Only the simplest plants: a one-cell stub with a few leaves and a short root,
+no trunk, no branches (height gene 1.1). First seeds are already flying.
+
+### 2. Wet loam, rain 150% (step 3000)
+![Wet loam](docs/screenshots/02_wet_loam.png)
+Plenty of water and nutrients: broad leaves win (needles only 6%), and the
+competition for light pushes plants upward — height gene grew from 1 to 7.4.
+
+### 3. Drought on sand, rain 30% (step 3000)
+![Drought sand](docs/screenshots/03_drought_sand.png)
+Water is scarce: broad leaves can't pay their water cost, so needles take over
+(100%). Plants stay short (height gene 3.5); some leaves are yellowish.
+
+### 4. Mixed patchy soil, rain 100% (step 3000)
+![Mixed soil](docs/screenshots/04_mixed_soil.png)
+Different patches favour different strategies: needles and broad leaves coexist
+(49% needles), average height gene 4.65 — between the wet and dry cases.
+
+### 5. Graphs (Stop / G)
+![Graphs](docs/screenshots/05_graphs.png)
+Population, species count, height gene, needle share, real root depth and root
+cells per plant over time (wet loam run).
+
 ## Configuration
 
 Command-line options (`python src/main.py --help`):

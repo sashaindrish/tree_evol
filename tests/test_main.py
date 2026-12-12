@@ -63,6 +63,24 @@ def test_frames_draw_trees_on_screen(app):
     assert len(np.unique(region.reshape(-1, 3), axis=0)) > 20
 
 
+def test_roots_drawn_black_and_root_stats(app):
+    from src.render import ROOT_RGB, CHARTS
+    from src.world import ROOT
+    app.speed_index = SPEEDS.index(8)
+    for _ in range(30):
+        app.frame()
+    sim = app.simulation
+    rgb = app.renderer.build_world_rgb(sim.world, sim.get_tree_colors())
+    mask = sim.world.kind.T == ROOT
+    assert mask.any()
+    assert (rgb[mask] == ROOT_RGB).all() and max(ROOT_RGB) < 30
+    st = sim.get_population_stats()
+    assert st["root_cells"] >= 1 and st["root_depth"] >= 1
+    # every chart has recorded data
+    for key, *_ in CHARTS:
+        assert any(v is not None for v in app.stats.get_time_series(key)), key
+
+
 def test_buttons_trigger_actions(app):
     r = app.renderer
     by_action = {b.action: b for b in r.buttons}

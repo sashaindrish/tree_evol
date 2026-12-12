@@ -41,12 +41,12 @@ if __name__ == "__main__":
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.simulation import Simulation  # noqa: E402
-from src.render import SimulationRenderer  # noqa: E402
+from src.render import SimulationRenderer, CHARTS  # noqa: E402
 from src.stats import PopulationStats  # noqa: E402
 from src.persistence import GenomeRepository  # noqa: E402
 from src.world import SOIL_NAMES  # noqa: E402
 
-HISTORY_KEYS = ("population", "species", "gene_height", "needle_share")
+HISTORY_KEYS = tuple(c[0] for c in CHARTS)
 
 SPEEDS = [0.25, 0.5, 1, 2, 4, 8, 16, 32]
 RECORD_EVERY = 5  # steps between stats snapshots

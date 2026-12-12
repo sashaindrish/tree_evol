@@ -15,7 +15,7 @@ from src.world import WOOD, ROOT, LEAF, NEEDLE, SOILS, MIXED, World
 SKY_TOP = np.array([110, 160, 215], dtype=np.float32)
 SKY_BOTTOM = np.array([200, 225, 240], dtype=np.float32)
 WOOD_RGB = (95, 60, 30)
-ROOT_RGB = (235, 215, 170)
+ROOT_RGB = (10, 10, 10)
 SEED_RGB = (255, 255, 255)
 
 PANEL_W = 230
@@ -24,6 +24,13 @@ BTN_H = 26
 LINE_H = 19
 PANEL_MIN_H = 660
 BRUSH_LABELS = ["L", "S", "C", "R", "M"]  # loam sand clay rock mixed
+#: (stats key, title, color, scale) for the graph view (3 rows x 2)
+CHARTS = [("population", "Population", (110, 220, 110), 1),
+          ("species", "Species", (110, 170, 255), 1),
+          ("gene_height", "Height gene", (230, 180, 90), 1),
+          ("needle_share", "Needles %", (90, 200, 170), 100),
+          ("root_depth", "Root depth (real)", (200, 200, 200), 1),
+          ("root_cells", "Root cells / plant", (220, 120, 220), 1)]
 
 
 @dataclass
@@ -186,8 +193,8 @@ class SimulationRenderer:
             f"Species: {stats.get('species', 0)}",
             f"Avg height: {stats.get('avg_height', 0):.1f}  max {stats.get('max_height', 0):.0f}",
             f"Height gene: {stats.get('gene_height', 0):.1f}",
-            f"Roots: depth {stats.get('gene_root_depth', 0):.1f}"
-            f"  width {stats.get('gene_root_spread', 0):.1f}",
+            f"Roots: {stats.get('root_cells', 0):.0f} cells, depth "
+            f"{stats.get('root_depth', 0):.1f}/{stats.get('gene_root_depth', 0):.0f}",
             f"Needles: {stats.get('needle_share', 0) * 100:.0f}%",
             f"Branchy: {stats.get('branchy_share', 0) * 100:.0f}%",
             f"Health: {stats.get('avg_health', 0) * 100:.0f}%",
@@ -227,12 +234,8 @@ class SimulationRenderer:
     def _draw_graphs(self, history: Dict[str, Sequence[float]]) -> None:
         r = self.grid_rect
         pygame.draw.rect(self.screen, (15, 15, 20), r)
-        charts = [("population", "Population", (110, 220, 110), 1),
-                  ("species", "Species", (110, 170, 255), 1),
-                  ("gene_height", "Height gene", (230, 180, 90), 1),
-                  ("needle_share", "Needles %", (90, 200, 170), 100)]
-        hw, hh = r.w // 2, r.h // 2
-        for i, (key, title, color, scale) in enumerate(charts):
+        hw, hh = r.w // 2, r.h // 3
+        for i, (key, title, color, scale) in enumerate(CHARTS):
             area = pygame.Rect(r.x + (i % 2) * hw, r.y + (i // 2) * hh, hw, hh)
             data = [v * scale for v in history.get(key, []) if v is not None]
             self._chart(area, data, title, color)

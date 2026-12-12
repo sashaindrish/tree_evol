@@ -11,7 +11,7 @@ import numpy as np
 from src.energy import EnergyField
 from src.genome import Genome
 from src.tree import Seed, Tree, DEAD
-from src.world import World, SOIL_NAMES
+from src.world import World, SOIL_NAMES, ROOT
 
 #: Fraction of light absorbed by each cell kind (EMPTY, WOOD, LEAF, ROOT, NEEDLE).
 ABSORPTION = np.array([0.0, 0.35, 0.6, 0.0, 0.45], dtype=np.float32)
@@ -140,7 +140,8 @@ class Simulation:
                 "avg_energy": 0.0, "max_height": 0.0, "species": 0,
                 "seeds": len(self.seeds), "needle_share": 0.0,
                 "branchy_share": 0.0, "gene_height": 0.0, "avg_health": 0.0,
-                "gene_root_depth": 0.0, "gene_root_spread": 0.0}
+                "gene_root_depth": 0.0, "gene_root_spread": 0.0,
+                "root_cells": 0.0, "root_depth": 0.0}
         if not self.trees:
             return base
         n = len(self.trees)
@@ -157,6 +158,8 @@ class Simulation:
             "gene_height": sum(t.genome.max_height for t in self.trees) / n,
             "gene_root_depth": sum(t.genome.root_depth for t in self.trees) / n,
             "gene_root_spread": sum(t.genome.root_spread for t in self.trees) / n,
+            "root_cells": sum(t.count(ROOT) for t in self.trees) / n,
+            "root_depth": sum(t.root_depth() for t in self.trees) / n,
             "avg_health": sum(t.health for t in self.trees) / n,
         })
         return base

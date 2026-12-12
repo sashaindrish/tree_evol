@@ -92,6 +92,10 @@ class Tree:
     def count(self, kind: int) -> int:
         return sum(1 for k in self.cells.values() if k == kind)
 
+    def root_depth(self) -> int:
+        """Actual root depth below the soil surface (cells)."""
+        return max(y for (_, y), k in self.cells.items() if k == ROOT) - self.y
+
     def count_leaves(self) -> int:
         return self.count(self.leaf_kind)
 

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools-scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tree-evolution-sim"
+version = "0.1.0"
+description = "2D cellular tree evolution simulation with mutation and natural selection"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Developer", email = "dev@example.com"}
+]
+requires-python = ">=3.8"
+dependencies = [
+    "pygame-ce>=2.4.1",
+    "numpy>=1.24.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/tree-evolution-sim"
+Repository = "https://github.com/yourusername/tree-evolution-sim.git"
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "-v --cov=src --cov-report=term-missing"
